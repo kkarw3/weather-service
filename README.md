@@ -1,6 +1,8 @@
+# Weather Service
+
 This is a command-line program that displays weather data for several locations using the Open-Meteo API.
 
---- Compiling and Running the Program ---
+## Compiling and Running the Program
 
 Compile command: mvn compile
 
@@ -8,13 +10,13 @@ Run command: mvn exec:java -Dexec.mainClass="weather.Main"
 
 Note: The program will not run if any files bundled in the .zip file are deleted or improperly edited. Modify at your own risk.
 
---- Running the Test Suite ---
+## Running the Test Suite
 
 Test command: mvn test
 
 This will compile and run the tests automatically.
 
---- Design ---
+## Design
 
 The design of this program is split up into multiple parts for ease of development and organization. There are 4 major components:
 
@@ -27,19 +29,19 @@ Service - The Service component is where the calculations happen. Data is receiv
 
 Command-Line Interface (CLI) - The CLI component handles the user interface parts of the program, namely receiving the user's inputs, passing them along to the Service component, and then displaying the results of the given commands.
 
---- Interfaces ---
+## Interfaces
 
 An interface is used in Provider (WeatherDataProvider) to define retrieving weather data. This is used so that 'WeatherService' does not have to depend on only one extremely specific implementation such as OpenMeteoWeatherProvider. In the event that someone would want to use a different weather API, you would just need to swap the definitions and rewire a few other parts for the different API to work, instead of rewriting the entire program just to use a different weather API.
 
--- Dependency Injection ---
+## Dependency Injection
 
 This program uses two different constructor-based Dependency Injections: OpenMeteoWeatherProvider, which is injected into 'WeatherService', which itself is injected into 'WeatherCLI'. These injections occur entirely in Main.java. The reason for these two different injections is because it decouples the major components from each other. Because WeatherService is dependent on WeatherDataProvider and not OpenMeteoWeatherProvider directly, it makes the code more modular and also simplifies unit testing.
 
---- Testing ---
+## Testing
 
 To test the program without using a live API , the WeatherDataProvider interface is used to simulate an actual API . In the testing suite, static inner classes are defined for the purpose of implementing the WeatherDataProvider interface in a simulated environment. Instead of making API requests, these mock classes return hardcoded objects with distinct values, which allow for tests involving things like the calculation logic or the CLI formatting.
 
---- Java 25 ---
+## Java 25
 
 This program utilizes features included in Java 25, namely:
 
@@ -49,12 +51,12 @@ Text Blocks - Used for 'WeatherService' and 'WeatherCLI' to format multi-line st
 
 Switch statements - Used in 'WeatherCLI' to handle user commands. Specifically, the arrow syntax (->) makes it so that break statements aren't needed and simplifies the overall structure.
 
---- Additional Features ---
+## Additional Features
  
 Aside from the required commands, I also added two commands, which find the warmest or coldest city from a list of cities. When run, WeatherService iterates over the list of cities and finds the city with either the warmest or coldest temperature. It then returns the city and its temperature in a formatted string.
 
 
-*** Design Reflection Questions ***
+## Design Reflection Questions
 
 1. What responsibilities were combined in the original starter code that you separated during refactoring?
 
