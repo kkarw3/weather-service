@@ -1,6 +1,7 @@
 # Weather Service
 
 This is a command-line program that displays weather data for several locations using the Open-Meteo API.
+<img width="364" height="102" alt="weather-service" src="https://github.com/user-attachments/assets/10320cd9-c005-497e-b006-e9c9577cabf5" />
 
 ## Compiling and Running the Program
 
